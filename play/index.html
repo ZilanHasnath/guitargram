@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090c" />
+    <meta name="description" content="Pull glowing strings out of thin air and play them as an electric guitar." />
+    <title>Play Guitargram: air guitar with your webcam</title>
+    <link rel="canonical" href="%SITE_URL%/play/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas"></canvas>
+    </main>
+
+    <section id="start" class="start">
+      <a class="home" href="/">Back to home</a>
+      <h1>Guitargram</h1>
+      <p>Pull strings out of thin air and play them.</p>
+      <ol>
+        <li><strong>Pinch with both hands close together</strong> and stretch them apart like gum.</li>
+        <li><strong>Let go</strong> to leave it there. Longer strings sound lower.</li>
+        <li><strong>Flick a finger through it</strong> to play. Faster hits are louder.</li>
+      </ol>
+      <button id="start-button" type="button">Start camera</button>
+      <p class="privacy">Video stays on your device. MediaPipe sends usage metrics to Google.</p>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <nav id="controls" class="controls" hidden>
+      <label><span>Tone</span> <select id="tone"></select></label>
+      <label><span>Scale</span> <select id="scale"></select></label>
+      <button id="record" type="button" title="R"></button>
+      <button id="undo" type="button" title="Z">Undo</button>
+      <button id="clear" type="button" title="C">Clear</button>
+      <button id="toggle-hud" type="button" title="H">Tracking panel</button>
+    </nav>
+
+    <aside id="hud" class="hud" hidden>
+      <header><span>live tracking</span><span id="hud-perf"></span></header>
+      <div id="hud-stats" class="hud-stats"></div>
+      <ul id="hud-log"></ul>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

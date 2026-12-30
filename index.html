@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guitargram: online air guitar you play with your webcam</title>
+    <meta name="description" content="Guitargram is a free online air guitar. Pull glowing strings out of thin air with your hands and play electric guitar with your webcam. No download." />
+    <meta name="keywords" content="guitargram, air guitar online, virtual guitar, webcam guitar, hand tracking guitar, gesture controlled music, online electric guitar, play guitar in browser, virtual instrument, Zilan Hasnath Lithon" />
+    <meta name="author" content="Zilan Hasnath Lithon" />
+    <meta name="theme-color" content="#1b1035" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Guitargram" />
+    <meta property="og:title" content="Guitargram: play guitar on strings made of air" />
+    <meta property="og:description" content="Guitargram is a free online air guitar. Pull glowing strings out of thin air with your hands and play electric guitar with your webcam. No download." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Glowing strings under the name Guitargram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "%SITE_URL%/#author", "name": "Zilan Hasnath Lithon", "url": "https://zilanhasnathlithon.vercel.app/", "jobTitle": "Full-Stack Web Developer"}, {"@type": "WebApplication", "name": "Guitargram", "url": "%SITE_URL%/", "applicationCategory": "MusicApplication", "operatingSystem": "Any", "browserRequirements": "Requires a camera and a current web browser", "description": "An online air guitar played with hand gestures in front of a webcam.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "%SITE_URL%/#author"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who made Guitargram?", "acceptedAnswer": {"@type": "Answer", "text": "Guitargram was made by Zilan Hasnath Lithon, a full-stack web developer."}}, {"@type": "Question", "name": "Is Guitargram free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in your browser with no sign-up and nothing to install."}}, {"@type": "Question", "name": "Do I need a real guitar?", "acceptedAnswer": {"@type": "Answer", "text": "No. You need a device with a camera and speakers or headphones. The electric guitar sound is synthesized in your browser."}}, {"@type": "Question", "name": "How do I make a string?", "acceptedAnswer": {"@type": "Answer", "text": "Pinch your thumb and index finger on both hands, close together, pull your hands apart, then open your fingers."}}, {"@type": "Question", "name": "Can I save a video of my playing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Record, play, then press Stop. The video downloads with the guitar sound as MP4 or WebM, depending on your browser. Your microphone is not recorded."}}, {"@type": "Question", "name": "Does it work on phones?", "acceptedAnswer": {"@type": "Answer", "text": "It is designed for phones, tablets and computers. On a phone, prop it up so both hands are free, and open it in Chrome or Safari. Speed depends on your device."}}, {"@type": "Question", "name": "Is my camera video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Video is processed on your device. The hand tracking library, Google MediaPipe, sends usage and performance metrics to Google."}}, {"@type": "Question", "name": "Why are my hands not detected?", "acceptedAnswer": {"@type": "Answer", "text": "Use good light, keep both hands fully in view and move a little farther from the camera."}}]}]}</script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="/">Guitargram</a>
+      <nav aria-label="Main">
+        <a href="#how">How to play</a>
+        <a href="#faq">FAQ</a>
+        <a href="#maker">Maker</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <h1>Play guitar on strings made of air</h1>
+          <p>Guitargram turns your webcam into an online air guitar. Stretch glowing strings between your hands, then flick through them to play.</p>
+          <a class="play" href="/play/">Play Guitargram</a>
+          <p class="note">Free, in your browser. Your camera video stays on your device.</p>
+        </div>
+        <div class="strings">
+        <button type="button" class="string" style="--hue: 14; --inset: 26%" aria-label="Vibrate the E5 string"><span>E5</span></button>
+        <button type="button" class="string" style="--hue: 190; --inset: 21%" aria-label="Vibrate the D5 string"><span>D5</span></button>
+        <button type="button" class="string" style="--hue: 312; --inset: 16%" aria-label="Vibrate the B4 string"><span>B4</span></button>
+        <button type="button" class="string" style="--hue: 46; --inset: 11%" aria-label="Vibrate the G4 string"><span>G4</span></button>
+        <button type="button" class="string" style="--hue: 140; --inset: 6%" aria-label="Vibrate the D4 string"><span>D4</span></button>
+        <button type="button" class="string" style="--hue: 262; --inset: 0%" aria-label="Vibrate the E3 string"><span>E3</span></button>
+        </div>
+      </section>
+
+      <section id="how" class="wrap">
+        <h2>How to play air guitar with your hands</h2>
+        <ol class="steps">
+          <li><h3>Stretch a string</h3><p>Pinch with both hands close together and pull apart, like bubble gum.</p></li>
+          <li><h3>Let it go</h3><p>Open your fingers and the string stays in the air. Longer strings sound lower.</p></li>
+          <li><h3>Flick to play</h3><p>Sweep a fingertip through it. A faster flick plays louder.</p></li>
+        </ol>
+      </section>
+
+      <section class="wrap">
+        <h2>A virtual electric guitar in your browser</h2>
+        <dl class="features">
+          <div><dt>Three tones</dt><dd>Clean, crunch and lead electric guitar.</dd></div>
+          <div><dt>Four scales</dt><dd>Chromatic, E minor, E minor pentatonic and E blues.</dd></div>
+          <div><dt>Video recording</dt><dd>Capture your performance with its sound and download it.</dd></div>
+          <div><dt>Hand tracking</dt><dd>Your fingers are the controller, so there is no hardware to buy.</dd></div>
+        </dl>
+      </section>
+
+      <section id="faq" class="wrap">
+        <h2>Frequently asked questions</h2>
+        <details>
+          <summary>Who made Guitargram?</summary>
+          <p>Guitargram was made by <a href="https://zilanhasnathlithon.vercel.app/" rel="author">Zilan Hasnath Lithon</a>, a full-stack web developer.</p>
+        </details>
+        <details>
+          <summary>Is Guitargram free?</summary>
+          <p>Yes. It runs in your browser with no sign-up and nothing to install.</p>
+        </details>
+        <details>
+          <summary>Do I need a real guitar?</summary>
+          <p>No. You need a device with a camera and speakers or headphones. The electric guitar sound is synthesized in your browser.</p>
+        </details>
+        <details>
+          <summary>How do I make a string?</summary>
+          <p>Pinch your thumb and index finger on both hands, close together, pull your hands apart, then open your fingers.</p>
+        </details>
+        <details>
+          <summary>Can I save a video of my playing?</summary>
+          <p>Yes. Press Record, play, then press Stop. The video downloads with the guitar sound as MP4 or WebM, depending on your browser. Your microphone is not recorded.</p>
+        </details>
+        <details>
+          <summary>Does it work on phones?</summary>
+          <p>It is designed for phones, tablets and computers. On a phone, prop it up so both hands are free, and open it in Chrome or Safari. Speed depends on your device.</p>
+        </details>
+        <details>
+          <summary>Is my camera video uploaded?</summary>
+          <p>No. Video is processed on your device. The hand tracking library, Google MediaPipe, sends usage and performance metrics to Google.</p>
+        </details>
+        <details>
+          <summary>Why are my hands not detected?</summary>
+          <p>Use good light, keep both hands fully in view and move a little farther from the camera.</p>
+        </details>
+      </section>
+
+      <section id="maker" class="wrap">
+        <h2>Made by Zilan Hasnath Lithon</h2>
+        <p>Zilan is a full-stack web developer and CSE graduate who works with React, Next.js, TypeScript and Node.js.</p>
+        <a class="portfolio" href="https://zilanhasnathlithon.vercel.app/" rel="author">Visit Zilan's portfolio</a>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Guitargram by <a href="https://zilanhasnathlithon.vercel.app/">Zilan Hasnath Lithon</a></p>
+    </footer>
+  </body>
+</html>

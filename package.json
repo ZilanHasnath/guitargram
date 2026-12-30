@@ -1,0 +1,26 @@
+{
+  "name": "guitargram",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup:wasm": "node scripts/copy-wasm.mjs",
+    "predev": "npm run setup:wasm",
+    "dev": "vite",
+    "prebuild": "npm run setup:wasm",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

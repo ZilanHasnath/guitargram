@@ -1,0 +1,265 @@
+:root {
+  --bg: #08090c;
+  --panel: rgba(10, 12, 16, 0.82);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #eef0f6;
+  --muted: #9aa0ae;
+  --accent: #b69cff;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  touch-action: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+#video,
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#video {
+  transform: scaleX(-1);
+}
+
+.start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 18px;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  touch-action: pan-y;
+  overflow-y: auto;
+  text-align: center;
+  background: var(--bg);
+}
+
+.start h1 {
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  letter-spacing: -0.04em;
+}
+
+.start p {
+  color: var(--muted);
+}
+
+.start ol {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  padding-left: 20px;
+  text-align: left;
+  color: var(--muted);
+}
+
+.start strong {
+  color: var(--text);
+}
+
+.start .privacy {
+  font-size: 0.8rem;
+}
+
+.home {
+  color: var(--accent);
+  padding: 10px;
+}
+
+.status {
+  min-height: 1.4em;
+  max-width: 420px;
+}
+
+button,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+button:hover,
+select:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+#record {
+  min-width: 7.5em;
+  color: #ff6b6b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#record.recording {
+  background: #d92d2d;
+  border-color: #ff6b6b;
+  color: #fff;
+}
+
+#start-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #14101f;
+  font-weight: 700;
+  padding: 12px 28px;
+}
+
+.controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.hud {
+  position: fixed;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(360px, calc(100vw - 24px));
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font: 11px/1.6 ui-monospace, 'SF Mono', Menlo, monospace;
+  pointer-events: none;
+}
+
+.hud header {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+#hud-perf {
+  color: #7dff8a;
+}
+
+.hud-stats {
+  padding: 4px 8px 0;
+  color: #ffd866;
+  white-space: pre;
+}
+
+.hud ul {
+  list-style: none;
+  padding: 2px 8px 6px;
+  height: 150px;
+  overflow: hidden;
+}
+
+.hud li {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  white-space: nowrap;
+  color: #8fd8ff;
+}
+
+.hud li:last-child {
+  color: #fff;
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+  .controls {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+
+  button,
+  select {
+    padding: 6px 10px;
+  }
+
+  .controls button,
+  .controls select {
+    min-height: 40px;
+  }
+
+  .hud {
+    width: 240px;
+    font-size: 9px;
+  }
+
+  .hud ul {
+    height: 74px;
+  }
+}
+
+@media (max-height: 500px) {
+  .start {
+    gap: 8px;
+  }
+
+  .start h1 {
+    font-size: 1.8rem;
+  }
+
+  .start p,
+  .start ol {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .controls label span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
